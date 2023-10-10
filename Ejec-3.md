@@ -3,7 +3,7 @@
 ### Código:
 
 ```sql
-SELECT * FROM ALQUILERPLSQL;```
+SELECT * FROM ALQUILERPLSQL; ```
 
 ### Explicación:
 
