@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM RESERVAPLSQL WHERE ID_CLIENTE = '79';`
+```sql
+SELECT * FROM RESERVAPLSQL WHERE ID_CLIENTE = '79';
+```
 
 ### Explicación:
 
