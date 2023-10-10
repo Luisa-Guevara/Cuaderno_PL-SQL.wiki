@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM CLIENTEPLSQL WHERE NOMBRE LIKE '%Juan%';`
+```sql
+SELECT * FROM CLIENTEPLSQL WHERE NOMBRE LIKE '%Juan%';
+```
 
 ### Explicación:
 
