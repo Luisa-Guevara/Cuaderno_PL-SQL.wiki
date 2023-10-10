@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM CLIENTEPLSQL;`
+```sql
+SELECT * FROM CLIENTEPLSQL;
+```
 
 ### Explicación:
 
