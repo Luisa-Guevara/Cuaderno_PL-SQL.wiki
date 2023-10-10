@@ -3,7 +3,7 @@
 ### Código:
 
 ```sql
-SELECT * FROM SUCURSALPLSQL;`
+SELECT * FROM SUCURSALPLSQL;
 ```
 
 ### Explicación:
