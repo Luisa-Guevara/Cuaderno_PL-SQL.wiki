@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM ALQUILERPLSQL WHERE FECHA_INICIO >= '14-MAY-22';`
+```sql
+SELECT * FROM ALQUILERPLSQL WHERE FECHA_INICIO >= '14-MAY-22';
+```
 
 ### Explicación:
 
