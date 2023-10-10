@@ -6,7 +6,7 @@
 
 ### Explicación:
 
-Esta sentencia extrae todos los datos de todas las columnas (*) de la tabla CLIENTEPLSQL. Sin embargo, se filtra para mostrar solo los registros en los que el campo 'NOMBRE' contiene la palabra 'Juan', de modo que se obtiene toda la información dada, pero solo de los clientes de nombre 'Juan'.
+Esta sentencia extrae todos los datos de todas las columnas (*) de la tabla CLIENTEPLSQL. Sin embargo, se filtra para mostrar solo los registros en los que el campo 'NOMBRE' contiene la palabra 'Juan', de modo que se obtiene toda la información dada, pero solo de los clientes de nombre 'Juan'. En este caso, encontramos 3 registros que cumplen con esta condición.
 
 
 ### Resultados:
