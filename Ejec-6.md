@@ -1,11 +1,14 @@
-# *Ejercicio 1*
+# *Ejercicio 6*
 
 ### Código:
 
-`SELECT * FROM CLIENTEPLSQL;`
+`SELECT * FROM CLIENTEPLSQL WHERE NOMBRE LIKE '%Juan%';`
 
 ### Explicación:
 
-Sentencia que extrae la información de todas las columnas (*)  de la tabla CLIENTEPLSQL, asi pudiendo extraer toda la información de los clientes como es su id, nombre, dirección y teléfono.
+Esta sentencia extrae todos los datos de todas las columnas (*) de la tabla CLIENTEPLSQL. Sin embargo, se filtra para mostrar solo los registros en los que el campo 'NOMBRE' contiene la palabra 'Juan', de modo que se obtiene toda la información dada, pero solo de los clientes de nombre 'Juan'.
+
 
 ### Resultados:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/12da3581-6d01-4aa9-9c10-19cd222ce252)
