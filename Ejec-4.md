@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM SUCURSALPLSQL;`
+```sql
+SELECT * FROM SUCURSALPLSQL;`
+```
 
 ### Explicación:
 
