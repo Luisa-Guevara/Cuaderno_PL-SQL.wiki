@@ -1,11 +1,14 @@
-# *Ejercicio 1*
+# *Ejercicio 8*
 
 ### Código:
 
-`SELECT * FROM CLIENTEPLSQL;`
+`SELECT * FROM ALQUILERPLSQL WHERE FECHA_INICIO >= '14-MAY-22';`
 
 ### Explicación:
 
-Sentencia que extrae la información de todas las columnas (*)  de la tabla CLIENTEPLSQL, asi pudiendo extraer toda la información de los clientes como es su id, nombre, dirección y teléfono.
+Esta sentencia extrae todos los datos de todas las columnas (*) de la tabla ALQUILERPLSQL. Sin embargo, se filtra para mostrar solo las reservas realizadas el ´14-MAY-2023´ o después. Se encontraron 50 registros que cumplían esta condición.
+
 
 ### Resultados:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/97c5e0b4-161e-4535-8f0f-71e985d5161f)
