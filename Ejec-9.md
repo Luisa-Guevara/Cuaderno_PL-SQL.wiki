@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM SUCURSALPLSQL WHERE PAIS LIKE '%Madrid%';`
+```sql
+SELECT * FROM SUCURSALPLSQL WHERE PAIS LIKE '%Madrid%';
+```
 
 ### Explicación:
 
