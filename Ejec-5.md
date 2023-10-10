@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM RESERVAPLSQL;`
+```sql
+SELECT * FROM RESERVAPLSQL;
+```
 
 ### Explicación:
 
