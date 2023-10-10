@@ -2,7 +2,9 @@
 
 ### Código:
 
-`SELECT * FROM AUTOPLSQL WHERE MARCA = 'Toyota';`
+```sql
+SELECT * FROM AUTOPLSQL WHERE MARCA = 'Toyota';
+```
 
 ### Explicación:
 
