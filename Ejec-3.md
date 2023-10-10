@@ -2,7 +2,8 @@
 
 ### Código:
 
-`SELECT * FROM ALQUILERPLSQL;`
+```sql
+SELECT * FROM ALQUILERPLSQL;```
 
 ### Explicación:
 
