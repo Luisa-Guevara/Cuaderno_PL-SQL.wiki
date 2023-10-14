@@ -1,6 +1,6 @@
 # Consultas Básicas:
 
-# *Ejercicio 1*
+## *Ejercicio 1*
 
 ### Código:
 
@@ -18,7 +18,7 @@ Sentencia que extrae la información de todas las columnas (*)  de la tabla CLIE
 
 ***
 
-# *Ejercicio 2*
+## *Ejercicio 2*
 
 ### Código:
 
