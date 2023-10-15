@@ -1,5 +1,3 @@
-# Consultas Básicas:
-
 ## *Ejercicio 31*
 
 ### Código:
