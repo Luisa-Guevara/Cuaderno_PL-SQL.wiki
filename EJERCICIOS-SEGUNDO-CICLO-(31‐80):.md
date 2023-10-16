@@ -255,9 +255,10 @@ GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;
 
 ### Explicación:
 
-Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, ordenará los resultados en orden descendente según el número de alquileres y luego seleccionará la fila con el valor más alto, el error se encuentra en que el comando 'LIMIT 1',no es compatible con
+Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, ordenará los resultados en orden descendente según el número de alquileres y luego seleccionará la fila con el valor más alto, el error se encuentra en que el comando 'LIMIT 1',  no es compatible con el sistema operativo qeu se esta utilizando que en este caso es Oracle.
 
 ### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/ae66e35d-0e8f-4a24-8d24-4172c44bf300)
 
 ***
 
@@ -266,15 +267,18 @@ Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, o
 ### Código:
 
 ```sql
-
+SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres 
+FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
+GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;
 ```
 
 ### Explicación:
 
+Esta consulta proporciona la marca y modelo del auto que ha sido alquilado con mayor frecuencia, basándose en los datos de la tabla 'AlquilerPLSQL'. De igual forma que en el ejercicio anterior, el error se encuentra en que el comando 'LIMIT 1',  no es compatible con el sistema operativo qeu se esta utilizando que en este caso es Oracle.
 
 
 ### Resultados:
-
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/8775f333-7e6f-428d-87cd-0685680cd034)
 ***
 
 ## *Ejercicio 47*
@@ -282,14 +286,16 @@ Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, o
 ### Código:
 
 ```sql
-
+SELECT s.nombre, COUNT(*) AS numero_alquileres 
+FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal 
+GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;
 ```
 
 ### Explicación:
-
-
+Esta consulta busca el nombre de la sucursal y cuenta cuántos alquileres se han realizado en cada sucursal. Luego, ordena las sucursales en orden descendente según el número de alquileres y selecciona la primera fila (LIMIT 1), lo que significa que devuelve la sucursal con el mayor número de alquileres. Presenta el mismo error de compatibilidad del comando 'LIMIT 1' con Oracle.
 
 ### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/bba9e614-e68e-4ce3-8c50-9ff70595d983)
 
 ***
 
@@ -298,14 +304,32 @@ Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, o
 ### Código:
 
 ```sql
-
+SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres 
+FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) 
+ORDER BY numero_alquileres DESC LIMIT 1;
 ```
 
 ### Explicación:
-
-
+Esta consulta calculará el mes con el mayor número de alquileres y mostrará ese resultado. Pero dado que anteriormente se mostros que 'LIMIT 1' no es compatible con Oracle, realice una modificación en el codigo con la misma funcionalidad pero que sea compatible con Oracle
+'''sql
+SELECT mes, numero_alquileres
+FROM (
+  SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres,
+         RANK() OVER (ORDER BY COUNT(*) DESC) AS ranking
+  FROM AlquilerPLSQL
+  GROUP BY EXTRACT(MONTH FROM fecha_inicio)
+)
+WHERE ranking = 1;
+'''
 
 ### Resultados:
+- Código original:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/d2a9f4a6-e810-440e-941a-1614602919fd)
+
+- Con la modificación que realice:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/a59c2f09-34b9-4126-8f82-2ab5659a84ff)
 
 ***
 
@@ -314,47 +338,100 @@ Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, o
 ### Código:
 
 ```sql
-
+SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, 
+COUNT(*) AS numero_alquileres FROM AlquilerPLSQL 
+GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio)
+ORDER BY numero_alquileres DESC LIMIT 1;
 ```
 
 ### Explicación:
+Esta consulta calculará el día de la semana y el número de alquileres para cada día, ordenará los resultados en orden descendente según el número de alquileres y seleccionará el día de la semana con el mayor número de alquileres. A causa de que 'LIMIT 1', no funciona, modifque el código para que fuera compatible y quedo asi.
 
-
-
+'''sql
+SELECT dia_semana, numero_alquileres
+FROM (
+  SELECT TO_CHAR(fecha_inicio, 'D') AS dia_semana, COUNT(*) AS numero_alquileres
+  FROM AlquilerPLSQL
+  GROUP BY TO_CHAR(fecha_inicio, 'D')
+  ORDER BY numero_alquileres DESC
+)
+WHERE ROWNUM = 1;
+'''
 ### Resultados:
+- Código original:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/f6e07d2c-bbe1-4f6e-b7b8-d45c91f586d1)
+
+
+- Con la modificación que realice:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/393799fd-eda6-4d25-849e-1d8b31bee410)
 
 ***
 
-## *Ejercicio 4*
+## *Ejercicio 50*
 
 ### Código:
 
 ```sql
-
+SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;
 ```
 
 ### Explicación:
+Esta consulta selecciona todos los campos de la tabla 'AlquilerPLSQL', ordena los resultados en orden descendente según el precio y luego selecciona la primera fila utilizando ROWNUM. Esto te dará la fila con el precio más alto. Ya que ocasionaba error por el comando que no es compatible, se modifico de la siguiente forma.
 
-
-
+'''sql
+SELECT *
+FROM (
+  SELECT *
+  FROM AlquilerPLSQL
+  ORDER BY precio DESC
+)
+WHERE ROWNUM = 1;
+'''
+Pero cuando se hizo la modificación para que fuera compatible con la Base de Datos, se puede observar qeu existe otro problema y es que tratando de ordenar los precios información que no se encuentra en la tabla 'AlquilerPLSQL'
 ### Resultados:
+- Original
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/c7022c64-39af-4d74-b760-32b968bb4bda)
+
+- Modificado
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/da97f519-67db-41dc-ae8b-72e9aa90b1e2)
 
 ***
 
-## *Ejercicio 4*
+## *Ejercicio 51*
 
 ### Código:
 
 ```sql
-
+SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;
 ```
 
 ### Explicación:
 
+Esta consulta selecciona todos los campos de la tabla 'AlquilerPLSQL', ordena los resultados en orden ascendiente según el precio y luego selecciona la primera fila utilizando ROWNUM. Esto te dará la fila con el precio más alto. Ya que ocasionaba error por el comando que no es compatible, se modifico de la siguiente forma.
 
-
+'''sql
+SELECT *
+FROM (
+  SELECT *
+  FROM AlquilerPLSQL
+  ORDER BY precio ASC
+)
+WHERE ROWNUM = 1;
+'''
+Pero cuando se hizo la modificación para que fuera compatible con la Base de Datos, se puede observar qeu existe otro problema y es que tratando de ordenar los precios información que no se encuentra en la tabla 'AlquilerPLSQL'
 ### Resultados:
 
+### Resultados:
+- Original
 
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/511b0be0-b1f3-4fac-9224-527b54661913)
+
+-Modificado
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/bd58a69b-b242-42a0-b792-b25a582200ea)
 
 
