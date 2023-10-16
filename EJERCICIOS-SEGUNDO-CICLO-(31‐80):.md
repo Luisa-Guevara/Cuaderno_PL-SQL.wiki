@@ -167,7 +167,101 @@ Esta sentencia cuenta el número total de registros en la tabla 'AlquilerPLSQL' 
 
 ***
 
-## *Ejercicio 33*
+## *Ejercicio 41*
+
+### Código:
+
+```sql
+SELECT c.nombre FROM ClientePLSQL c 
+JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente 
+JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal 
+WHERE s.nombre = 'Sucursal Central';
+```
+
+### Explicación:
+La sentencia selecciona el nombre de los clientes que han realizado alquileres en la 'Sucursal Central'. Para lograrlo, la consulta combina información de tres tablas: 'ClientePLSQL', 'AlquilerPLSQL' y 'SucursalPLSQL'. Se filtran los registros en los que la sucursal del alquiler coincide con 'Sucursal Central', y luego se muestra el nombre de los clientes correspondientes. Pero esta sentencia presenta un error al unir 'AlquilerPLSQL' y 'SucursalPLSQL', dado que no tienen una llave foránea que las una.
+
+
+### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/a07c80d9-f9f7-4db5-b752-978d2ae70b0d)
+
+***
+
+## *Ejercicio 42*
+
+### Código:
+
+```sql
+SELECT a.marca, a.modelo FROM AutoPLSQL a
+```
+
+### Explicación:
+Esta sentencia extrae la información del modelo y de la marca d elos autros registrados en la tabla 'AutoPLSQL' a la cuál se le pone el alias de 'a'.
+
+
+### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/39d7c1ae-1e7c-453b-8843-a227b8fa97c6)
+
+***
+
+## *Ejercicio 43*
+
+### Código:
+
+```sql
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
+WHERE al.id_cliente = 1 
+AND al.fecha_inicio = '2023-09-27';
+```
+
+### Explicación:
+Esta consulta seleccionará la marca y el modelo de autos alquilados por el cliente con ID 1 y cuya fecha de inicio sea el 27 de septiembre de 2023. Pero se presenta un error dado que  la sentenciano es válida como una única consulta SQL. La cláusula JOIN debe ser parte de una consulta completa que incluye una selección de columnas (mediante SELECT) o alguna otra operación. La cláusula WHERE también debe ir dentro de una consulta válida. Entonces es como si se estuvieran ejecutando fragmentos de código SQL sin un contexto adecuado.
+
+
+### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/4e90242e-7152-44d6-8c92-77b794d1f3cf)
+
+
+***
+
+## *Ejercicio 44*
+
+### Código:
+
+```sql
+SELECT * FROM AlquilerPLSQL 
+WHERE fecha_fin - fecha_inicio > 7;
+```
+
+### Explicación:
+Extrae la información de los alquileres que hayan durado mas de 7 dias.
+
+
+### Resultados:
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/73daae04-e378-4b21-ba54-0cf98a62fa1f)
+
+***
+
+## *Ejercicio 45*
+
+### Código:
+
+```sql
+SELECT c.nombre, COUNT(*) AS numero_alquileres 
+FROM ClientePLSQL c 
+JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente 
+GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;
+```
+
+### Explicación:
+
+Esta consulta seleccionará el nombre del cliente y la cantidad de alquileres, ordenará los resultados en orden descendente según el número de alquileres y luego seleccionará la fila con el valor más alto, el error se encuentra en que el comando 'LIMIT 1',no es compatible con
+
+### Resultados:
+
+***
+
+## *Ejercicio 46*
 
 ### Código:
 
@@ -183,7 +277,7 @@ Esta sentencia cuenta el número total de registros en la tabla 'AlquilerPLSQL' 
 
 ***
 
-## *Ejercicio 33*
+## *Ejercicio 47*
 
 ### Código:
 
@@ -196,6 +290,71 @@ Esta sentencia cuenta el número total de registros en la tabla 'AlquilerPLSQL' 
 
 
 ### Resultados:
+
+***
+
+## *Ejercicio 48*
+
+### Código:
+
+```sql
+
+```
+
+### Explicación:
+
+
+
+### Resultados:
+
+***
+
+## *Ejercicio 49*
+
+### Código:
+
+```sql
+
+```
+
+### Explicación:
+
+
+
+### Resultados:
+
+***
+
+## *Ejercicio 4*
+
+### Código:
+
+```sql
+
+```
+
+### Explicación:
+
+
+
+### Resultados:
+
+***
+
+## *Ejercicio 4*
+
+### Código:
+
+```sql
+
+```
+
+### Explicación:
+
+
+
+### Resultados:
+
 
 
 
