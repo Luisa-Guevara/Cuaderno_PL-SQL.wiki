@@ -440,18 +440,21 @@ Esta consulta identifica los clientes que han alquilado el mismo auto más de un
 ### Código:
 
 ```sql
-SELECT CLIENTEPLSQL.NOMBRE
-FROM CLIENTEPLSQL
-INNER JOIN ALQUILERPLSQL ON CLIENTEPLSQL.ID_CLIENTE = ALQUILERPLSQL.ID_CLIENTE
-INNER JOIN SUCURSALPLSQL ON ALQUILERPLSQL.ID_SUCURSAL = SUCURSALPLSQL.ID_SUCURSAL
-WHERE CLIENTEPLSQL.DIRECCION = SUCURSALPLSQL.CIUDAD;
+SELECT C.nombre AS nombre_cliente
+FROM ClientePLSQL C
+JOIN AlquilerPLSQL A ON C.id_cliente = A.id_cliente
+JOIN ReservaPLSQL R ON A.id_reserva = R.id_reserva
+JOIN SucursalPLSQL S ON R.id_sucursal = S.id_sucursal
+WHERE C.direccion = S.ciudad;
 ```
 
 ### Explicación:
 
-Esta consulta extrae los nombres de los clientes que han realizado alquileres en la misma ciudad en la que viven. Realiza JOINs con las tablas CLIENTEPLSQL, ALQUILERPLSQL y SUCURSALPLSQL, y luego filtra aquellos donde la dirección del cliente coincide con la ciudad de la sucursal.
+La consulta está recuperando el nombre de los clientes que han realizado alquileres en la misma ubicación geográfica. Para lograrlo, se combinan las tablas `ClientePLSQL`, `AlquilerPLSQL`, `ReservaPLSQL` y `SucursalPLSQL` mediante las cláusulas JOIN, relacionando a los clientes con sus alquileres y las sucursales correspondientes. Luego, en la cláusula WHERE, se compara la dirección de los clientes con la ciudad de la sucursal para encontrar aquellos clientes cuya dirección coincide con la ciudad de la sucursal donde hicieron los alquileres, lo que indica que viven en la misma ciudad donde alquilaron un auto.
 
 ### Resultados:
+
+![image](https://github.com/Luisa-Guevara/Cuaderno_PL-SQL/assets/98427122/82cef6d7-4d52-404b-a5a5-2d1439762164)
 
 ***
 ## *Ejercicio 25*
